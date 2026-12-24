@@ -1,33 +1,30 @@
 /* ============================================================
    首页文章卡片样式定制 —— 参考 zhheo.com 观感
-   封面 16:9 自适应 + 径向渐变柔化 + 交替圆角 + hover 动效
+   瀑布流布局（每行 2 个）：封面上方、信息下方
    ============================================================ */
 
-/* 卡片容器：去掉固定高度，让内容自适应，并加圆角 */
+/* 卡片：圆角 + hover 上浮 */
 #recent-posts .recent-post-item {
-  height: auto !important;
-  min-height: 11em;
   border-radius: 12px;
+  overflow: hidden;
   transition: all .3s ease;
 }
 
-/* 卡片 hover 上浮 + 阴影 */
 #recent-posts .recent-post-item:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
 }
 
-/* 封面：16:9 自适应比例，宽度 45%，径向渐变柔化边缘 */
+/* 封面：顶部全宽，16:9 比例，径向渐变柔化 */
 #recent-posts .recent-post-item .post_cover {
-  width: 45% !important;
+  width: 100% !important;
   height: auto !important;
-  align-self: stretch;
   aspect-ratio: 16 / 9;
   mask-image: radial-gradient(circle at center, #fff, #000);
   -webkit-mask-image: radial-gradient(circle at center, #fff, #000);
 }
 
-/* 封面里的图片填满并保持缩放动效 */
+/* 封面里的图片填满 */
 #recent-posts .recent-post-item .post_cover .post-bg {
   width: 100%;
   height: 100%;
@@ -36,45 +33,25 @@
   transition: transform .4s cubic-bezier(.4, 0, .25, 1), opacity 1s cubic-bezier(.4, 0, .25, 1);
 }
 
-/* 封面在左：左圆角 */
-#recent-posts .recent-post-item .post_cover.left {
-  border-radius: 12px 0 0 12px;
-}
-
-/* 封面在右：右圆角 */
-#recent-posts .recent-post-item .post_cover.right {
-  border-radius: 0 12px 12px 0;
-}
-
-/* 信息区排版微调 */
+/* 信息区排版 */
 #recent-posts .recent-post-item .recent-post-info {
-  width: 55% !important;
+  padding: 20px 24px 24px;
 }
 
-/* 标题字号与间距，贴近 zhheo 的紧凑感 */
+/* 标题字号 */
 #recent-posts .recent-post-item .recent-post-info .article-title {
-  font-size: 1.4em;
+  font-size: 1.35em;
   line-height: 1.45;
 }
 
-/* 摘要文字颜色，弱化一点 */
+/* 摘要文字颜色弱化 */
 #recent-posts .recent-post-item .recent-post-info .content {
   color: var(--card-meta);
 }
 
-/* 移动端：封面变回顶部全宽、卡片纵向排布 */
+/* 移动端：单列 */
 @media screen and (max-width: 768px) {
   #recent-posts .recent-post-item {
-    flex-direction: column !important;
-    height: auto !important;
-  }
-  #recent-posts .recent-post-item .post_cover {
-    width: 100% !important;
-    height: 200px !important;
-    aspect-ratio: auto;
-    border-radius: 12px 12px 0 0;
-  }
-  #recent-posts .recent-post-item .recent-post-info {
     width: 100% !important;
   }
 }
